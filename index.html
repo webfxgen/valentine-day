@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Be My Valentine ❤️</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;500;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- HYPER-REAL NEON THEME --- */
+        :root {
+            --bg-dark: #000000;
+            --neon-red: #ff003c;
+            --neon-pink: #ff4081;
+            --neon-blue: #00f3ff; /* Subtly mixed in for depth */
+            --glass-surface: rgba(10, 0, 2, 0.85);
+            --text-primary: #ffffff;
+            --text-secondary: #ffccd5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-primary);
+            perspective: 2000px; /* Deep 3D space */
+        }
+
+        /* --- INSANE BACKGROUND --- */
+        .nebula-bg {
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(255, 0, 60, 0.15) 0%, transparent 50%),
+                conic-gradient(from 0deg, transparent 0deg, rgba(20, 0, 5, 1) 90%, transparent 100%);
+            z-index: 0;
+            animation: nebulaSpin 60s linear infinite;
+            filter: blur(50px);
+            opacity: 0.6;
+        }
+        @keyframes nebulaSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- PARTICLES --- */
+        #particles-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            background: var(--neon-red);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-pink);
+            animation: warpSpeed 2s linear infinite;
+        }
+        @keyframes warpSpeed {
+            0% { transform: translateZ(0) scale(0.1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateZ(500px) scale(1.5); opacity: 0; }
+        }
+
+        /* --- 3D CARD WRAPPER --- */
+        .card-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 95vw;
+            max-width: 480px;
+            aspect-ratio: 1 / 1; 
+            min-height: 550px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d; /* Crucial for 3D children */
+            transition: transform 0.1s ease-out; /* Smooth tilt */
+        }
+
+        /* --- THE HEART (Layer 1: Background) --- */
+        .card-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='rgba(15, 0, 5, 0.95)' d='M100 180 C-40 100 -20 20 100 60 C220 20 240 100 100 180 Z' /%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 60, 0.3));
+            transform: translateZ(0px);
+            transition: all 0.3s;
+        }
+
+        /* --- THE NEON RIM (Layer 2: Middle) --- */
+        .card-rim {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='none' stroke='%23ff003c' stroke-width='2' d='M100 180 C-40 100 -20 20 100 60 C220 20 240 100 100 180 Z' /%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 10px var(--neon-red));
+            transform: translateZ(30px); /* Popped out */
+            animation: rimPulse 2s infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes rimPulse {
+            0% { filter: drop-shadow(0 0 5px var(--neon-red)); opacity: 0.8; }
+            100% { filter: drop-shadow(0 0 20px var(--neon-pink)); opacity: 1; }
+        }
+
+        /* --- CONTENT LAYER (Layer 3: Top) --- */
+        .card-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25% 15% 20% 15%;
+            transform: translateZ(60px); /* Floating high above heart */
+            transform-style: preserve-3d;
+        }
+
+        /* --- TYPOGRAPHY & ANIMATIONS --- */
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            font-size: clamp(1.8rem, 7vw, 2.5rem);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.8);
+            position: relative;
+        }
+
+        /* Glitch Effect Class */
+        .glitch {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark);
+        }
+        .glitch::before {
+            left: 2px; text-shadow: -1px 0 var(--neon-blue);
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px; text-shadow: -1px 0 var(--neon-red);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 30px, 0); }
+            20% { clip: rect(80px, 9999px, 100px, 0); }
+            100% { clip: rect(50px, 9999px, 90px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(90px, 9999px, 100px, 0); }
+            100% { clip: rect(10px, 9999px, 80px, 0); }
+        }
+
+        p {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px #000;
+        }
+
+        .highlight {
+            color: var(--neon-pink);
+            font-weight: 800;
+            text-shadow: 0 0 15px var(--neon-pink);
+            display: inline-block;
+            animation: pulsate 1.5s infinite;
+        }
+        @keyframes pulsate { 
+            0% { transform: scale(1); text-shadow: 0 0 10px var(--neon-pink); }
+            50% { transform: scale(1.05); text-shadow: 0 0 25px var(--neon-pink), 0 0 5px #fff; }
+            100% { transform: scale(1); text-shadow: 0 0 10px var(--neon-pink); }
+        }
+
+        /* --- ICONS --- */
+        .icon-wrapper {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 15px var(--neon-red));
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        /* --- FRAMES & TRANSITIONS --- */
+        .frame { 
+            display: none; 
+            width: 100%; 
+            /* Ensure frame contents also preserve 3d */
+            transform-style: preserve-3d;
+        }
+        .frame.active { display: block; }
+
+        /* Cinematic Entrance: "Smash In" */
+        .smash-in {
+            animation: smashIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: translateZ(100px) scale(3); /* Start huge */
+        }
+        @keyframes smashIn {
+            to { opacity: 1; transform: translateZ(0) scale(1); }
+        }
+
+        /* Cinematic Exit: "Warp Out" */
+        .warp-out {
+            animation: warpOut 0.5s ease-in forwards;
+        }
+        @keyframes warpOut {
+            to { opacity: 0; transform: translateZ(-500px) scale(0); filter: blur(20px); }
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.3s; }
+        .delay-300 { animation-delay: 0.5s; }
+
+        /* --- INPUTS & BUTTONS --- */
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(20, 0, 5, 0.6);
+            border: 2px solid var(--neon-red);
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 1.5rem;
+            transition: 0.3s;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        input:focus {
+            background: rgba(40, 0, 10, 0.8);
+            box-shadow: 0 0 30px var(--neon-red);
+            transform: scale(1.05);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff003c, #c5002d);
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: 100%;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px var(--neon-red);
+            text-shadow: 0 0 10px #fff;
+        }
+        
+        .btn:active { transform: scale(0.95); }
+
+        .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            margin-top: 15px;
+            background: transparent;
+            box-shadow: none;
+        }
+        .btn-secondary:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,0.1); }
+
+        /* --- SHOCKWAVE EFFECT --- */
+        .shockwave {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--neon-pink);
+            width: 20px; height: 20px;
+            pointer-events: none;
+            animation: ripple 0.6s linear forwards;
+            z-index: 100;
+        }
+        @keyframes ripple {
+            to { width: 500px; height: 500px; opacity: 0; border-width: 0; }
+        }
+
+        /* --- FINAL QUOTE --- */
+        .quote-box {
+            padding: 15px;
+            border: 1px solid var(--neon-red);
+            background: rgba(255, 0, 60, 0.1);
+            margin: 15px 0;
+            transform: skewX(-5deg);
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.2);
+        }
+        .quote-box p { margin: 0; font-style: italic; color: #fff; font-size: 1.1rem; transform: skewX(5deg); }
+
+        /* --- Credits --- */
+        .credits {
+            position: fixed; bottom: 20px; right: 20px; z-index: 100;
+            color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.75rem;
+            border: 1px solid rgba(255,0,60,0.3); padding: 5px 12px; border-radius: 20px;
+            transition: 0.3s; background: #000;
+        }
+        .credits:hover { border-color: var(--neon-red); color: var(--neon-red); box-shadow: 0 0 15px var(--neon-red); }
+
+        /* --- PROGRESS BAR --- */
+        .neon-track {
+            width: 60%; height: 3px;
+            background: rgba(255,255,255,0.1);
+            position: absolute; bottom: 15%; 
+            border-radius: 5px; overflow: hidden;
+        }
+        .neon-fill {
+            height: 100%; width: 0%;
+            background: var(--neon-red);
+            box-shadow: 0 0 10px var(--neon-red);
+            transition: width 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="nebula-bg"></div>
+    <div id="particles-container"></div>
+    <a href="https://www.webfxgen.in/" target="_blank" class="credits">More Magic ✨</a>
+
+    <!-- 3D Card Container -->
+    <div class="card-wrapper" id="cardContainer">
+        
+        <!-- Layer 1: Background -->
+        <div class="card-bg"></div>
+        
+        <!-- Layer 2: Neon Rim -->
+        <div class="card-rim"></div>
+        
+        <!-- Layer 3: Floating Content -->
+        <div class="card-content">
+            
+            <!-- FRAME 1: INPUT -->
+            <div id="frame-1" class="frame active">
+                <div class="icon-wrapper smash-in">🌹</div>
+                <h1 class="glitch smash-in delay-100" data-text="Be My Valentine">Be My Valentine</h1>
+                <p class="smash-in delay-200">A neon love story awaits.</p>
+                <input type="text" id="username" class="smash-in delay-300" placeholder="HER NAME" autocomplete="off">
+                <button class="btn smash-in delay-300" onclick="startJourney()">ENTER WORLD</button>
+            </div>
+
+            <!-- FRAME 2: STORY 1 -->
+            <div id="frame-2" class="frame">
+                <div class="icon-wrapper smash-in">✨</div>
+                <h2 class="smash-in delay-100">Your Aura</h2>
+                <p class="smash-in delay-200">You shine brighter than the <span class="highlight">neon lights</span> of the midnight city.</p>
+            </div>
+
+            <!-- FRAME 3: STORY 2 -->
+            <div id="frame-3" class="frame">
+                <div class="icon-wrapper smash-in">😊</div>
+                <h2 class="smash-in delay-100">Your Smile</h2>
+                <p class="smash-in delay-200">A rare melody turning dark days into <span class="highlight">electric celebrations</span>.</p>
+            </div>
+
+            <!-- FRAME 4: STORY 3 -->
+            <div id="frame-4" class="frame">
+                <div class="icon-wrapper smash-in">👑</div>
+                <h2 class="smash-in delay-100">Your Grace</h2>
+                <p class="smash-in delay-200">You carry yourself with a strength I simply <span class="highlight">admire</span>.</p>
+            </div>
+
+            <!-- FRAME 5: STORY 4 -->
+            <div id="frame-5" class="frame">
+                <div class="icon-wrapper smash-in">⚡</div>
+                <h2 class="smash-in delay-100">Your Vibe</h2>
+                <p class="smash-in delay-200">Electric and magnetic. A <span class="highlight">spark</span> lighting my world.</p>
+            </div>
+
+            <!-- FRAME 6: STORY 5 -->
+            <div id="frame-6" class="frame">
+                <div class="icon-wrapper smash-in">💖</div>
+                <h2 class="smash-in delay-100">My Wish</h2>
+                <p class="smash-in delay-200">To see you shining. Today, tomorrow, and <span class="highlight">forever</span>.</p>
+            </div>
+
+            <!-- FRAME 7: FINAL WISH -->
+            <div id="frame-7" class="frame">
+                <div class="icon-wrapper smash-in" style="font-size: 4.5rem;">❤️</div>
+                <h1 class="glitch smash-in delay-100" style="font-size: 1.8rem;" data-text="Dearest">Dearest <span id="final-name" style="color: var(--neon-red);"></span></h1>
+                
+                <div class="quote-box smash-in delay-200">
+                    <p>"Happy Valentine's Day. Thank you for being the beautiful, radiant soul that you are."</p>
+                </div>
+
+                <div class="smash-in delay-300" style="width: 100%;">
+                    <button id="share-btn" class="btn" onclick="shareLove()">Share Love</button>
+                    
+                    <div id="support-wrapper" style="display: none; width: 100%; margin-bottom: 10px;">
+                        <form style="display: flex; justify-content: center;">
+                            <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_S0CCnxIwut7hNL" async> </script> 
+                        </form>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="resetApp()">Create New</button>
+                </div>
+            </div>
+
+            <div class="neon-track" id="progress-container" style="display: none;">
+                <div class="neon-fill" id="progress-bar"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 3D PARALLAX TILT ---
+        const container = document.getElementById('cardContainer');
+        const cardBg = document.querySelector('.card-bg');
+        const cardRim = document.querySelector('.card-rim');
+        const cardContent = document.querySelector('.card-content');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 20;
+            const y = (window.innerHeight / 2 - e.pageY) / 20;
+
+            // Rotate Wrapper
+            container.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            
+            // Parallax Inner Layers
+            cardContent.style.transform = `translateZ(60px) translateX(${-x}px) translateY(${-y}px)`;
+            cardRim.style.transform = `translateZ(30px) translateX(${-x/2}px) translateY(${-y/2}px)`;
+        });
+
+        // Device Orientation for Mobile
+        window.addEventListener('deviceorientation', (e) => {
+            const x = e.gamma / 2; // Tilt Left/Right
+            const y = e.beta / 2;  // Tilt Front/Back
+            container.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+
+        // --- SHOCKWAVE ON CLICK ---
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.className = 'shockwave';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // --- PARTICLES ---
+        const particleContainer = document.getElementById('particles-container');
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = Math.random() * 100 + 'vh';
+            // Random size
+            const size = Math.random() * 5 + 2 + 'px';
+            p.style.width = size; p.style.height = size;
+            p.style.animationDuration = Math.random() * 2 + 1 + 's'; // Fast warp speed
+            particleContainer.appendChild(p);
+            setTimeout(() => p.remove(), 2000);
+        }
+        setInterval(createParticle, 100);
+
+        // --- APP LOGIC ---
+        let currentFrame = 1;
+        const totalFrames = 7;
+        const frameDuration = 4000; // Faster paced
+        let userName = "";
+        let timer = null;
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sharedName = urlParams.get('name');
+            
+            if (sharedName) {
+                userName = decodeURIComponent(sharedName);
+                document.getElementById('final-name').innerText = userName;
+                document.getElementById('frame-1').classList.remove('active');
+                
+                document.getElementById('share-btn').style.display = 'none';
+                document.getElementById('support-wrapper').style.display = 'block';
+                
+                nextFrame();
+            }
+        };
+
+        function startJourney() {
+            const input = document.getElementById('username');
+            if(!input.value.trim()) {
+                input.style.boxShadow = '0 0 50px var(--neon-red)';
+                input.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    input.style.boxShadow = '0 0 10px rgba(255, 0, 60, 0.2)';
+                    input.style.transform = 'scale(1)';
+                }, 200);
+                input.focus();
+                return;
+            }
+            userName = input.value.trim();
+            // Update Data Text for glitch effect
+            const finalHeader = document.querySelector('#frame-7 h1');
+            finalHeader.setAttribute('data-text', `Dearest ${userName}`);
+            document.getElementById('final-name').innerText = userName;
+            
+            // Warp Transition
+            document.getElementById('frame-1').classList.add('warp-out');
+            setTimeout(() => {
+                document.getElementById('frame-1').classList.remove('active', 'warp-out');
+                nextFrame();
+            }, 400);
+        }
+
+        function nextFrame() {
+            // If manual transition (not first load), fade out current
+            if (currentFrame > 1) {
+                const currentEl = document.querySelector(`#frame-${currentFrame}`);
+                if (currentEl) {
+                    currentEl.classList.add('warp-out');
+                    currentEl.classList.remove('active'); // Remove immediately for snap feel
+                }
+            } else if (currentFrame === 1) {
+                 // Already handled in startJourney
+            }
+            
+            if (currentFrame < totalFrames) {
+                if (currentFrame > 1) currentFrame++; // Increment unless it's the first jump
+                else currentFrame = 2; // Jump to 2
+                
+                const nextEl = document.getElementById(`frame-${currentFrame}`);
+                nextEl.classList.remove('warp-out');
+                nextEl.classList.add('active'); // CSS animation handles entrance
+
+                document.getElementById('progress-container').style.display = 'block';
+                runProgressBar();
+                
+                timer = setTimeout(() => {
+                    // Trigger exit animation
+                    document.getElementById(`frame-${currentFrame}`).classList.add('warp-out');
+                    setTimeout(nextFrame, 400); // Wait for exit
+                }, frameDuration);
+            } else {
+                // Final Frame
+                document.getElementById('progress-container').style.display = 'none';
+                currentFrame = totalFrames;
+                const finalEl = document.getElementById(`frame-${totalFrames}`);
+                finalEl.classList.remove('warp-out');
+                finalEl.classList.add('active');
+            }
+        }
+
+        function runProgressBar() {
+            const bar = document.getElementById('progress-bar');
+            bar.style.transition = 'none';
+            bar.style.width = '0%';
+            void bar.offsetWidth; 
+            bar.style.transition = `width ${frameDuration}ms linear`;
+            bar.style.width = '100%';
+        }
+
+        function shareLove() {
+            let baseUrl = window.location.href.split('?')[0];
+            const url = baseUrl + '?name=' + encodeURIComponent(userName);
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Be My Valentine ❤️',
+                    text: `A special Valentine wish for ${userName}! ✨`,
+                    url: url
+                }).catch(console.error);
+            } else {
+                navigator.clipboard.writeText(url).then(() => {
+                    const btn = document.getElementById('share-btn');
+                    const oldText = btn.innerText;
+                    btn.innerText = "COPIED";
+                    setTimeout(() => btn.innerText = oldText, 2000);
+                });
+            }
+        }
+
+        function resetApp() {
+            if(timer) clearTimeout(timer);
+            window.location.href = window.location.pathname; // Hard reset to clear animations
+        }
+    </script>
+</body>
+</html>
